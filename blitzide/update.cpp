@@ -10,10 +10,10 @@
 #pragma comment(lib, "comctl32.lib")
 
 static const char* VERSION_URL = "https://krimbopple.xyz/BlitzX3D/version.txt";
-static const char* RELEASES_URL = "https://github.com/krimbopple/BlitzX3D/releases";
+static const char* RELEASES_URL = "https://github.com/krissswithak/Aether3D/releases";
 
 static bool fetchRemoteVersion(std::string& out) {
-	HINTERNET hInet = InternetOpenA("BlitzX3D-UpdateCheck", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
+	HINTERNET hInet = InternetOpenA("Aether3D-UpdateCheck", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
 	if (!hInet) return false;
 
 	DWORD timeout = 4000;
@@ -96,8 +96,8 @@ void checkForUpdate() {
 	HWND parentWnd = AfxGetMainWnd() ? AfxGetMainWnd()->GetSafeHwnd() : NULL;
 	tdc.hwndParent = parentWnd;
 	tdc.dwFlags = TDF_ALLOW_DIALOG_CANCELLATION;
-	tdc.pszWindowTitle = L"BlitzX3D Update";
-	tdc.pszMainInstruction = L"A new version of BlitzX3D is available!";
+	tdc.pszWindowTitle = L"Aether3D Update";
+	tdc.pszMainInstruction = L"A new version of Aether3D is available!";
 	tdc.pszContent = content.c_str();
 	tdc.pszVerificationText = L"Don't remind me again for this version";
 	tdc.pszMainIcon = TD_INFORMATION_ICON;

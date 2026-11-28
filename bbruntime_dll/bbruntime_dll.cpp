@@ -70,9 +70,9 @@ static void logWineEnvironment() {
 	size_t slash = gameDir.find_last_of("\\/");
 	if (slash != std::string::npos) gameDir.resize(slash);
 
-	fprintf(stderr, "[BlitzX3D] Wine %s\n", wine.c_str());
-	fprintf(stderr, "[BlitzX3D] exe: %s\n", exe.c_str());
-	fprintf(stderr, "[BlitzX3D] game dir: %s\n", gameDir.c_str());
+	fprintf(stderr, "[Aether3D] Wine %s\n", wine.c_str());
+	fprintf(stderr, "[Aether3D] exe: %s\n", exe.c_str());
+	fprintf(stderr, "[Aether3D] game dir: %s\n", gameDir.c_str());
 
 	DWORD size = GetCurrentDirectoryA(0, 0);
 	if (size) {
@@ -80,7 +80,7 @@ static void logWineEnvironment() {
 		DWORD n = GetCurrentDirectoryA(size, cwd.data());
 		if (n && n < size) {
 			cwd.resize(n);
-			fprintf(stderr, "[BlitzX3D] cwd: %s\n", cwd.c_str());
+			fprintf(stderr, "[Aether3D] cwd: %s\n", cwd.c_str());
 		}
 	}
 
@@ -95,7 +95,7 @@ static void logWineEnvironment() {
 	};
 	for (const char* v : vars) {
 		const char* val = getenv(v);
-		if (val && *val) fprintf(stderr, "[BlitzX3D] %s: %s\n", v, val);
+		if (val && *val) fprintf(stderr, "[Aether3D] %s: %s\n", v, val);
 	}
 	fflush(stderr);
 }

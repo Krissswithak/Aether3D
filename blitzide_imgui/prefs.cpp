@@ -42,20 +42,20 @@ static std::string resolveConfigDir() {
 #if defined(_WIN32)
 	const char* ad = std::getenv("APPDATA");
 	if (ad && *ad) {
-		std::string dir = std::string(ad) + "/BlitzX3D";
+		std::string dir = std::string(ad) + "/Aether3D";
 		std::filesystem::create_directories(dir);
 		return dir;
 	}
 	const char* ud = std::getenv("USERPROFILE");
 	if (ud && *ud) {
-		std::string dir = std::string(ud) + "/AppData/Roaming/BlitzX3D";
+		std::string dir = std::string(ud) + "/AppData/Roaming/Aether3D";
 		std::filesystem::create_directories(dir);
 		return dir;
 	}
 #else
 	const char* h = std::getenv("HOME");
 	if (h && *h) {
-		std::string dir = std::string(h) + "/.blitzx3d";
+		std::string dir = std::string(h) + "/.aether3d";
 		std::filesystem::create_directories(dir);
 		return dir;
 	}
@@ -341,7 +341,7 @@ bool Prefs::saveProjectOptions(const std::string& path) const {
 		text.replace(pos, end - pos + 1, elem);
 	}
 	else {
-		size_t close = text.rfind("</BlitzX3DProject>");
+		size_t close = text.rfind("</Aether3DProject>");
 		if (close == std::string::npos) return false;
 		text.insert(close, "  " + elem + "\r\n");
 	}

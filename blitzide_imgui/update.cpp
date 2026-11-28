@@ -15,8 +15,8 @@
 #include <wininet.h>
 #endif
 
-static const char* RELEASE_API_URL = "https://api.github.com/repos/krimbopple/BlitzX3D/releases/latest";
-static const char* RELEASES_URL = "https://github.com/krimbopple/BlitzX3D/releases";
+static const char* RELEASE_API_URL = "https://api.github.com/repos/krissswithak/Aether3D/releases/latest";
+static const char* RELEASES_URL = "https://github.com/krissswithak/Aether3D/releases";
 
 static std::thread updateThread;
 static std::atomic<bool> updateRunning{ false };
@@ -81,7 +81,7 @@ static bool findVersionToken(const std::string& s, std::string& ver) {
 static bool fetchRemoteVersion(std::string& out) {
 	out.clear();
 #if defined(_WIN32)
-	HINTERNET hInet = InternetOpenA("BlitzX3D-UpdateCheck", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
+	HINTERNET hInet = InternetOpenA("Aether3D-UpdateCheck", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
 	if (!hInet) return false;
 	DWORD timeout = 4000;
 	InternetSetOptionA(hInet, INTERNET_OPTION_CONNECT_TIMEOUT, &timeout, sizeof(timeout));
@@ -136,7 +136,7 @@ void App::drawUpdate() {
 	updateFound = false;
 	updateOpen = true;
 	updateIgnore = false;
-	ImGui::OpenPopup("BlitzX3D Update");
+	ImGui::OpenPopup("Aether3D Update");
 }
 
 void App::drawUpdateDialog() {
@@ -148,12 +148,12 @@ void App::drawUpdateDialog() {
 
 	bool open = true;
 	bool close = false;
-	if (!ImGui::BeginPopupModal("BlitzX3D Update", &open, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove)) {
+	if (!ImGui::BeginPopupModal("Aether3D Update", &open, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove)) {
 		updateOpen = false;
 		return;
 	}
 
-	ImGui::Text("A new version of BlitzX3D is available!");
+	ImGui::Text("A new version of Aether3D is available!");
 	ImGui::Spacing();
 	ImGui::TextWrapped("You are running %s. Version %s is available on GitHub.", BLITZIDE_VERSION, remoteVersion.c_str());
 	ImGui::Spacing();

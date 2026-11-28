@@ -368,7 +368,7 @@ void MainFrame::OnDestroy() {
 
 void MainFrame::setTitle(const std::string& s)
 {
-	SetWindowText(("BlitzX3D - " + s).c_str());
+	SetWindowText(("Aether3D - " + s).c_str());
 	return;
 }
 

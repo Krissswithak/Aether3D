@@ -34,13 +34,13 @@ static std::string resolveHomeDir() {
 static std::string resolveConfigDir() {
 	const char* ad = std::getenv("APPDATA");
 	if (ad && *ad) {
-		std::string dir = std::string(ad) + "/BlitzX3D";
+		std::string dir = std::string(ad) + "/Aether3D";
 		std::filesystem::create_directories(dir);
 		return dir;
 	}
 	const char* ud = std::getenv("USERPROFILE");
 	if (ud && *ud) {
-		std::string dir = std::string(ud) + "/AppData/Roaming/BlitzX3D";
+		std::string dir = std::string(ud) + "/AppData/Roaming/Aether3D";
 		std::filesystem::create_directories(dir);
 		return dir;
 	}

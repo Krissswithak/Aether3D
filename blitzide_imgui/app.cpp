@@ -316,7 +316,7 @@ bool App::init(int argc, char* argv[]) {
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_COMPATIBILITY);
-	window = SDL_CreateWindow("BlitzX3D IDE", windowW, windowH, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
+	window = SDL_CreateWindow("Aether3D IDE", windowW, windowH, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 	if (!window) { SDL_Quit(); return false; }
 	if (!SDL_GL_CreateContext(window) || !SDL_GL_SetSwapInterval(1)) {
 		SDL_DestroyWindow(window);
@@ -431,7 +431,7 @@ void App::frame() {
 	ImGui::NewFrame();
 
 	setupDockLayout();
-	ImGui::DockSpaceOverViewport(ImHashStr("BlitzX3DDockSpaceV5"));
+	ImGui::DockSpaceOverViewport(ImHashStr("Aether3DDockSpaceV5"));
 
 	if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_F, ImGuiInputFlags_RouteGlobal)) editFind();
 	if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_H, ImGuiInputFlags_RouteGlobal)) editReplace();
@@ -489,10 +489,10 @@ void App::frame() {
 	drawClosePrompt();
 
 	if (aboutOpen) {
-		ImGui::Begin("About BlitzX3D", &aboutOpen);
+		ImGui::Begin("About Aether3D", &aboutOpen);
 		ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
-		ImGui::Text("BlitzX3D IDE");
-		ImGui::Text("Version V1.7.5");
+		ImGui::Text("Aether3D IDE");
+		ImGui::Text("Version V1.7.6");
 		ImGui::Separator();
 		ImGui::Text("blitzpath: %s", prefs.homeDir.c_str());
 		ImGui::End();
@@ -616,7 +616,7 @@ void App::menuBar() {
 	if (ImGui::BeginMenu("Help")) {
 		if (ImGui::MenuItem("Help Home")) helpHome();
 		ImGui::Separator();
-		if (ImGui::MenuItem("About BlitzX3D")) aboutOpen = true;
+		if (ImGui::MenuItem("About Aether3D")) aboutOpen = true;
 		ImGui::EndMenu();
 	}
 
@@ -1028,7 +1028,7 @@ void App::setupDockLayout() {
 	if (dockLayoutInitialized) return;
 	dockLayoutInitialized = true;
 	ImGuiViewport* viewport = ImGui::GetMainViewport();
-	ImGuiID dockspace = ImHashStr("BlitzX3DDockSpaceV5");
+	ImGuiID dockspace = ImHashStr("Aether3DDockSpaceV5");
 	ImGuiDockNode* node = ImGui::DockBuilderGetNode(dockspace);
 	if (node && (node->ChildNodes[0] != nullptr || node->ChildNodes[1] != nullptr)) return;
 
@@ -1636,12 +1636,12 @@ bool App::saveProjectFile(const std::string& path) {
 		return relative.generic_string();
 	};
 
-	out << "<BlitzX3DProject MainFile=\"" << escape(relativePath(mainPath)) << "\">\r\n";
+	out << "<Aether3DProject MainFile=\"" << escape(relativePath(mainPath)) << "\">\r\n";
 	for (const auto& file : files)
 		out << "  <File Path=\"" << escape(relativePath(file)) << "\"/>\r\n";
 	if (prefs.projectOptionsActive)
 		out << "  <CompileOptions " << prefs.compileOptionsXml() << "/>\r\n";
-	out << "</BlitzX3DProject>\r\n";
+	out << "</Aether3DProject>\r\n";
 	out.close();
 	if (!out) return false;
 
@@ -2364,7 +2364,7 @@ void App::drawProjectWindow() {
 	if (!showProjectWindow) return;
 	int flags = ImGuiWindowFlags_NoCollapse;
 	ImGui::SetNextWindowSize(ImVec2(620, 480), ImGuiCond_Appearing);
-	if (ImGui::Begin("BlitzX3D Project", &showProjectWindow, flags)) {
+	if (ImGui::Begin("Aether3D Project", &showProjectWindow, flags)) {
 		ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
 		constrainFloatingWindow();
 		ImGui::TextUnformatted("Project file");
@@ -2373,7 +2373,7 @@ void App::drawProjectWindow() {
 		ImGui::SameLine();
 		if (ImGui::Button("Save As...")) {
 			std::string path;
-			if (fileSaveDialog(path, "project.bxp", "BlitzX3D project (*.bxp)|*.bxp|All files (*.*)|*.*")) {
+			if (fileSaveDialog(path, "project.bxp", "Aether3D project (*.bxp)|*.bxp|All files (*.*)|*.*")) {
 				std::strncpy(projectSavePathBuf, path.c_str(), sizeof(projectSavePathBuf) - 1);
 				projectSavePathBuf[sizeof(projectSavePathBuf) - 1] = 0;
 			}
@@ -2406,7 +2406,7 @@ void App::drawProjectWindow() {
 		if (ImGui::Button("Save Project")) {
 			std::string path = projectSavePathBuf;
 			if (path.empty()) {
-				if (fileSaveDialog(path, "project.bxp", "BlitzX3D project (*.bxp)|*.bxp|All files (*.*)|*.*")) {
+				if (fileSaveDialog(path, "project.bxp", "Aether3D project (*.bxp)|*.bxp|All files (*.*)|*.*")) {
 					std::strncpy(projectSavePathBuf, path.c_str(), sizeof(projectSavePathBuf) - 1);
 					projectSavePathBuf[sizeof(projectSavePathBuf) - 1] = 0;
 				}

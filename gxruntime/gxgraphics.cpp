@@ -218,9 +218,9 @@ static std::string canonicalEffectFileName(const std::string& path) {
 }
 
 static void logEffectFailure(const std::string& text) {
-	fprintf(stderr, "[BlitzX3D] %s\n", text.c_str());
+	fprintf(stderr, "[Aether3D] %s\n", text.c_str());
 	fflush(stderr);
-	OutputDebugStringA(("[BlitzX3D] " + text + "\n").c_str());
+	OutputDebugStringA(("[Aether3D] " + text + "\n").c_str());
 
 	std::string buf(MAX_PATH, '\0');
 	for (;;) {
