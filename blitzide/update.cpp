@@ -9,7 +9,7 @@
 #pragma comment(lib, "wininet.lib")
 #pragma comment(lib, "comctl32.lib")
 
-static const char* VERSION_URL = "https://krimbopple.xyz/BlitzX3D/version.txt";
+static const char* VERSION_URL = "V1.7.6"; //updates lol?
 static const char* RELEASES_URL = "https://github.com/krissswithak/Aether3D/releases";
 
 static bool fetchRemoteVersion(std::string& out) {
